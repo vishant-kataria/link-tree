@@ -2,5 +2,37 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run build:vercel",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "links.vishant.me"
+        }
+      ],
+      "destination": "/link-tree"
+    },
+    {
+      "source": "/admin",
+      "has": [
+        {
+          "type": "host",
+          "value": "links.vishant.me"
+        }
+      ],
+      "destination": "/link-tree/admin"
+    },
+    {
+      "source": "/admin/",
+      "has": [
+        {
+          "type": "host",
+          "value": "links.vishant.me"
+        }
+      ],
+      "destination": "/link-tree/admin"
+    }
+  ]
 }
